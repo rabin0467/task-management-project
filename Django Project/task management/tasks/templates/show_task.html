@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bootstrap</title>
+    <!-- bootstrap cdn -->
+    <link rel="stylesheet" href="bootstrap-5.3.7-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- scrip file cdn -->
+    <!-- <script src="bootstrap-5.3.7-dist/js/bootstrap.bundle.min.js"></script> -->
+    <!-- <script src="bootstrap-5.3.7-dist/js/bootstrap.js"></script> -->
+
+</head>
+
+<body>
+    <div>
+        <!-- <ol>
+            {% for emp in tasks %}
+            <li>
+                <p>{{emp.name}}</p>
+                {% for task in emp.tasks.all  %}
+                  <p>{{task.title}}</p>
+                {% endfor %}
+                
+            </li>
+            {% endfor %}
+        </ol> -->
+        <!-- <p>{{task_count.num_task}}</p>
+         -->
+        <!-- <p>{{task_count}}</p> -->
+
+        <ol>
+            {% for project in projects  %}
+              <p>{{project.name}}</p>
+              <p>{{project.num_task}}</p>
+            {% endfor %}
+        </ol>
+
+    </div>
+
+</body>
+
+</html>
