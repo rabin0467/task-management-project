@@ -1,61 +1,51 @@
-          {% extends "dashboard/dashboard.html" %}
-          {% block title %}Manager Dashboard{% endblock title %}
-          {% block tasks %}
-          <div class="bg-white rounded-xl shadow-sm p-4 border-b  border-gray-100 text-sm text-gray-500 ">
-                <div class="grid grid-cols-4">
-                    <div>TASK TITLE</div>
-                    <div>PRIORITY</div>
-                    <div>TEAM</div>
-                    <div>CREATED AT</div>   
+{% extends "dashboard/dashboard.html" %}
+{% block tasks %}
+<div class="bg-white rounded-xl shadow-sm p-4 border-b my-8 mx-4 border-gray-100 text-sm text-gray-500 ">
+    <div class="grid grid-cols-4">
+        <div>TASK TITLE</div>
+        <div>PRIORITY</div>
+        <div>TEAM</div>
+        <div>CREATED AT</div>
+    </div>
+    <hr>
+    {% comment %} Task Item {% endcomment %}
+    <div class="divide-y divide-gray-100">
+        {% for task in tasks %}
+
+        {% comment %} title {% endcomment %}
+        <div class="grid grid-cols-4 p-4 gap-4 items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                <div>
+                    <a href="{% url 'task-details' task.id %}">{{task.title}}</a>
                 </div>
-                <hr>
-                {% comment %} Task Item  {% endcomment %}
-                <div class="divide-y divide-gray-100">
-                    {% for task in tasks %} 
-
-                    {% comment %} title {% endcomment %}
-                    <div class="grid grid-cols-4 p-4 gap-4 items-center">
-                        <div class="flex items-center gap-2">
-                            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
-                            <div>
-                                <span class="text-black">{{task.title}}</span>
-                            </div>
-                            <a href="{% url "update-task" task.id %}" class="px-2 py-1 bg-green-500 text-black rounded-sm">Edit</a>
-                            <form action="{% url "delete-task" task.id %}" method= 'POST'>
-                                {% csrf_token %}
-                                <button  class="px-2 py-1 bg-red-500 text-black rounded-sm">Delete</button>
-                            </form>
-
-                        </div>
-                       
-                            {% comment %} PRIORITY  {% endcomment %}
-                        <div>    
-                            <span
-                                class="px-3 py-1 bg-blue-100 rounded-full items-center text-sm text-blue-600">{{task.details.get_priority_display}}</span>
-                        </div>
-                        {% comment %} team  {% endcomment %}
-                        <div class="flex -space-x-2">
-                            {% for emp in task.assigned_to.all %}
-                                <div
-                                class="h-8 w-8 bg-blue-500 rounded-full flex items-center justify-center text-sm text-white border-2 border-white">
-                                {{emp.name | slice:':2'}}
-                            </div>
-                            {% endfor %}
-                            
-                        </div>
-                        {% comment %} created at  {% endcomment %}
-                        <div>{{task.created_at | timesince}}</div>
-                    </div>
                 
-                
-                    {% endfor %}
-                    </div>
 
             </div>
-       
+
+            {% comment %} PRIORITY {% endcomment %}
+            <div>
+                <span
+                    class="px-3 py-1 bg-blue-100 rounded-full items-center text-sm text-blue-600">{{task.details.get_priority_display}}</span>
+            </div>
+            {% comment %} team {% endcomment %}
+            <div class="flex -space-x-2">
+                {% for emp in task.assigned_to.all %}
+                <div
+                    class="h-8 w-8 bg-blue-500 rounded-full flex items-center justify-center text-sm text-white border-2 border-white">
+                    {{emp.first_name | slice:':2'}}
+                </div>
+                {% endfor %}
+
+            </div>
+            {% comment %} created at {% endcomment %}
+            <div>{{task.created_at | timesince}}</div>
+        </div>
 
 
-</body>
+        {% endfor %}
+    </div>
 
-</html>    
+</div>
+
 {% endblock tasks %}

@@ -17,15 +17,15 @@ class TaskForm(forms.Form):
         self.fields['assigned_to'].choices=[(emp.id, emp.name) for emp in employees]
         
 class StyledFormMixin:
-    """Mixing to apply styleto form field"""
+    """Mixing to apply style to form field"""
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.apply_styled_widgets()
     
-    default_classes= "border-2 border-gray-300 w-full rounded-lg shadow-sm focus:border-rose-500 focus:ring-rose-500"
+    default_classes= "border border-black-300 w-full m-1 rounded-sm shadow-sm focus:border-rose-500 focus:ring-rose-500 px-3 py-2"
     def apply_styled_widgets(self):
         for field_name, field in self.fields.items():
-            if isinstance(field.widget, forms.TextInput):
+            if isinstance(field.widget, (forms.TextInput, forms.Textarea)):
                 field.widget.attrs.update({
                     'class': self.default_classes,
                     'placeholder': f"Enter {field.label.lower()}"
@@ -86,5 +86,5 @@ class TaskModelForm(StyledFormMixin,forms.ModelForm):
 class TaskDetailModelForm(StyledFormMixin, forms.ModelForm):
     class Meta:
         model= TaskDetail
-        fields = ['priority', 'notes']
+        fields = ['priority', 'notes', 'asset']
     
