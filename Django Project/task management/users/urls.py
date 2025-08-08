@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.urls import path
-from users.views import sign_up, sign_in, sign_out, activate_user,admin_dashboard, assign_role, create_group, group_list
+from users.views import sign_up, activate_user,admin_dashboard
 from users.views import CustomLoginView, ProfileView, ChangePassword, CustomPasswordResetView
 from users.views import CustomPasswordResetConfirmView,EditProfileView, AssignRoleView, CreateGroupView, GroupListView
 from django.contrib.auth.views import LogoutView, PasswordChangeView, PasswordChangeDoneView

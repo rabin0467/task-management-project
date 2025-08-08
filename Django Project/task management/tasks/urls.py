@@ -1,5 +1,5 @@
 from django.urls import path
-from tasks.views import manager_dashboard, employee_dashboard, create_task, view_task, update_task, delete_task, task_details, dashboard
+from tasks.views import  dashboard
 from tasks.views import Greetings, HiGreetings, CreateTask, ViewProject, TaskDetail, UpdateTask, ManagerDashboardView, EmployeeDashboardView, DeleteTaskView
 
 
